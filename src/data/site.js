@@ -31,7 +31,7 @@ export const site = {
    * Put the PDF in /public/cv/ and write its path here, e.g.
    * "/cv/Favour_Akintade_CV.pdf". The Download CV buttons are hidden while empty.
    */
-  cvUrl: "",
+  cvUrl: "/cv/Favour_Akintade_CV.pdf",
   tagline:
     "I create engaging short-form videos, AI-powered visuals, promotional content, and story-driven edits that help brands communicate and connect with their audience.",
   description:

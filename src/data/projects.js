@@ -133,18 +133,19 @@ export const projects = [
       "A young woman with long dark hair, one eye glowing red and the other gold, above a glowing red circle",
     tools: ["Google Flow (Veo 3.1)", "ffmpeg"],
     summary:
-      "An AI fantasy short film set among ruined halls, candlelit rituals, and a blood-red moon, generated shot by shot and edited into one story.",
+      "The 2.5-minute opening sequence of a dark-fantasy AI story, set among ruined halls, candlelit rituals, and a blood-red moon, with speaking characters and a recurring cast.",
     caseStudy: {
-      brief: "Tell a fantasy story as an AI-generated short film.",
+      brief: "Produce the opening sequence of a dark-fantasy AI story for a client.",
       challenge:
         "Keeping the characters' faces consistent from scene to scene and keeping AI text artifacts out of the picture.",
       approach:
-        "I generated the scenes with Veo 3.1 in Google Flow and edited the film with ffmpeg.",
-      result: "",
+        "I generated the scenes with Veo 3.1 in Google Flow and edited the sequence with ffmpeg.",
+      result: "A finished 2.5-minute opening sequence and a trailer.",
     },
     facts: [
-      { label: "Project Type", value: "AI Short Film" },
+      { label: "Project Type", value: "AI Story · Opening Sequence" },
       { label: "Format", value: "16:9 · Widescreen" },
+      { label: "Length", value: "2.5 minutes" },
       { label: "Tools", value: "Google Flow (Veo 3.1), ffmpeg" },
       { label: "Shown Here", value: "46-second trailer" },
     ],
