@@ -2,8 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PlaceholderBadge from "@/components/PlaceholderBadge";
 import VideoPlayer from "@/components/VideoPlayer";
-import { getProject, projects } from "@/data/projects";
+import { categoryLabel, getProject, projects } from "@/data/projects";
 import { frameRatio } from "@/lib/embed";
+import { pageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -13,15 +14,12 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return { title: "Project" };
-  return {
+  return pageMetadata({
     title: project.title,
     description: project.summary,
-    openGraph: {
-      title: project.title,
-      description: project.summary,
-      images: [project.thumbnail],
-    },
-  };
+    path: `/work/${project.slug}`,
+    image: project.thumbnail,
+  });
 }
 
 export default async function ProjectPage({ params }) {
@@ -30,17 +28,20 @@ export default async function ProjectPage({ params }) {
   if (!project) notFound();
 
   const position = projects.findIndex((item) => item.slug === project.slug);
-  const nextProject = projects[(position + 1) % projects.length];
+  const count = projects.length;
+  const neighbours = [
+    { label: "Previous project", item: projects[(position - 1 + count) % count] },
+    { label: "Next project", item: projects[(position + 1) % count] },
+  ];
 
   const facts = project.facts?.length
     ? project.facts
     : [{ label: "Tools", value: project.tools.join(", ") }];
   const blocks = [
-    { label: "Overview", copy: project.overview },
-    { label: "Creative objective", copy: project.objective },
-    { label: "My role", copy: project.role },
-    { label: "Editing approach", copy: project.approach },
-    { label: "Final outcome", copy: project.outcome },
+    { label: "Brief", copy: project.caseStudy?.brief },
+    { label: "Challenge", copy: project.caseStudy?.challenge },
+    { label: "Approach", copy: project.caseStudy?.approach },
+    { label: "Result", copy: project.caseStudy?.result },
   ].filter((block) => block.copy);
 
   return (
@@ -54,7 +55,7 @@ export default async function ProjectPage({ params }) {
             <span aria-hidden="true" className="mx-3">
               /
             </span>
-            <span>{project.category}</span>
+            <span>{categoryLabel(project)}</span>
           </nav>
           {project.isPlaceholder ? (
             <p className="mt-6">
@@ -104,7 +105,6 @@ export default async function ProjectPage({ params }) {
             </p>
             <div className="mt-8 space-y-6 text-lg leading-8 text-mute">
               <p className="text-2xl leading-9 text-ink">{project.summary}</p>
-              {project.detail ? <p>{project.detail}</p> : null}
             </div>
             {blocks.length > 0 ? (
               <div className="mt-12 space-y-10">
@@ -151,27 +151,30 @@ export default async function ProjectPage({ params }) {
           </aside>
         </div>
 
-        {nextProject && nextProject.slug !== project.slug ? (
-          <Link
-            href={`/work/${nextProject.slug}`}
-            className="group block border-t border-line"
-          >
-            <div className="mx-auto flex max-w-[1368px] items-end justify-between gap-6 px-5 py-12 sm:px-10 md:py-16 lg:px-16">
-              <div className="min-w-0">
-                <p className="eyebrow text-mute">Next project</p>
-                <p className="display mt-4 text-[clamp(2rem,5vw,4rem)] leading-[0.92] text-ink transition-opacity duration-300 group-hover:opacity-60">
-                  {nextProject.title}
-                </p>
-              </div>
-              <span
-                aria-hidden="true"
-                className="display shrink-0 text-5xl text-ink transition-transform duration-300 group-hover:translate-x-2"
+        <nav aria-label="More projects" className="border-t border-line">
+          <div className="mx-auto grid max-w-[1368px] px-5 sm:px-10 md:grid-cols-2 lg:px-16">
+            {neighbours.map(({ label, item }, index) => (
+              <Link
+                key={label}
+                href={`/work/${item.slug}`}
+                className={`group block py-10 md:py-16 ${
+                  index === 0
+                    ? "border-b border-line md:border-r md:border-b-0 md:pr-10"
+                    : "md:pl-10 md:text-right"
+                }`}
               >
-                →
-              </span>
-            </div>
-          </Link>
-        ) : null}
+                <p className="eyebrow text-mute">
+                  {index === 0 ? "← " : ""}
+                  {label}
+                  {index === 1 ? " →" : ""}
+                </p>
+                <p className="display mt-4 text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[0.95] text-ink transition-opacity duration-300 group-hover:opacity-60">
+                  {item.title}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </nav>
       </article>
     </main>
   );

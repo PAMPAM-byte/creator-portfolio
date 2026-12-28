@@ -132,12 +132,18 @@ export default function ContactForm() {
       <Field
         id="budget"
         label="Budget"
-        type="text"
-        placeholder="Enter your budget"
+        as="select"
         error={errors.budget}
         value={values.budget}
         onChange={(value) => update("budget", value)}
-      />
+      >
+        <option value="">Select a range</option>
+        {site.form.budgets.map((range) => (
+          <option key={range} value={range}>
+            {range}
+          </option>
+        ))}
+      </Field>
       <Field
         id="message"
         label="Message"

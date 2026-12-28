@@ -5,6 +5,7 @@ import { aiTools, tools } from "@/data/skills";
 
 const facts = [
   { label: "Based in", value: site.location },
+  { label: "Availability", value: site.availability.join(". ") },
   { label: "Edits in", value: tools.map((tool) => tool.name).join(", ") },
   {
     label: "Generates with",
@@ -64,6 +65,11 @@ export default function About() {
                 </div>
               ))}
             </dl>
+            {site.cvUrl ? (
+              <a href={site.cvUrl} download className="btn-outline mt-8">
+                Download CV
+              </a>
+            ) : null}
           </Reveal>
         </div>
       </div>

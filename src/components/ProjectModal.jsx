@@ -5,6 +5,7 @@ import { useEffect, useId, useRef } from "react";
 import { motion } from "framer-motion";
 import PlaceholderBadge from "@/components/PlaceholderBadge";
 import VideoPlayer from "@/components/VideoPlayer";
+import { categoryLabel } from "@/data/projects";
 import { frameRatio } from "@/lib/embed";
 
 export default function ProjectModal({ project, onClose }) {
@@ -105,7 +106,7 @@ export default function ProjectModal({ project, onClose }) {
         <div className="grid gap-6 px-6 py-8 sm:px-10 md:grid-cols-[1fr_auto] md:items-end">
           <div className="space-y-4">
             <div className="flex flex-wrap items-baseline gap-4">
-              <p className="eyebrow text-mute">{project.category}</p>
+              <p className="eyebrow text-mute">{categoryLabel(project)}</p>
               {project.isPlaceholder ? <PlaceholderBadge /> : null}
             </div>
             <h2

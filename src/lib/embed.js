@@ -54,3 +54,8 @@ export function reelClipSrc(url, { start = 1, duration = 6 } = {}) {
     `/video/upload/so_${start},du_${duration},h_720,c_limit,q_auto/`,
   );
 }
+
+/** The silent clip a card loops, cut from `previewStart` seconds in. */
+export function previewSrc(project) {
+  return reelClipSrc(project.videoUrl, { start: project.previewStart });
+}

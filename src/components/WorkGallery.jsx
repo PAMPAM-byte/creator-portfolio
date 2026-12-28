@@ -4,24 +4,21 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import ProjectCard from "@/components/ProjectCard";
 import ProjectModal from "@/components/ProjectModal";
-import { filters, projects } from "@/data/projects";
+import { filters } from "@/data/projects";
 
 const ease = [0.16, 1, 0.3, 1];
 
-function countFor(id) {
-  if (id === "all") return projects.length;
-  return projects.filter((project) => project.categories.includes(id)).length;
+function filterBy(items, id) {
+  if (id === "all") return items;
+  return items.filter((project) => project.categories.includes(id));
 }
 
-export default function WorkGallery() {
+export default function WorkGallery({ items }) {
   const [active, setActive] = useState("all");
   const [watching, setWatching] = useState(null);
   const reduce = useReducedMotion();
 
-  const visible = useMemo(() => {
-    if (active === "all") return projects;
-    return projects.filter((project) => project.categories.includes(active));
-  }, [active]);
+  const visible = useMemo(() => filterBy(items, active), [items, active]);
 
   return (
     <div>
@@ -32,7 +29,7 @@ export default function WorkGallery() {
       >
         {filters.map((filter) => {
           const selected = filter.id === active;
-          const count = countFor(filter.id);
+          const count = filterBy(items, filter.id).length;
           if (count === 0) return null;
           return (
             <button

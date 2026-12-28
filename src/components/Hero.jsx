@@ -15,6 +15,11 @@ export default function Hero() {
             <p className="eyebrow text-mute">
               {site.role} <span aria-hidden="true">·</span> {site.location}
             </p>
+            <ul className="mt-3 space-y-1 text-[15px] leading-6 text-ink">
+              {site.availability.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
             <h1
               id="hero-heading"
               className="display mt-6 text-[clamp(3.4rem,9.5vw,8.5rem)] leading-[0.86] text-ink"
@@ -31,6 +36,11 @@ export default function Hero() {
               <Link href="/#contact" className="btn-outline">
                 Start a project
               </Link>
+              {site.cvUrl ? (
+                <a href={site.cvUrl} download className="btn-outline">
+                  Download CV
+                </a>
+              ) : null}
             </div>
           </div>
 
@@ -50,7 +60,13 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-y border-line py-6 sm:flex-row sm:items-baseline sm:gap-8">
+        {site.proof ? (
+          <p className="mt-14 text-2xl leading-9 font-medium tracking-tight text-ink">
+            {site.proof}
+          </p>
+        ) : null}
+
+        <div className="mt-10 flex flex-col gap-3 border-y border-line py-6 sm:flex-row sm:items-baseline sm:gap-8">
           <p className="eyebrow shrink-0 text-mute">Made for</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-ink">
             {site.clients.map((client) => (

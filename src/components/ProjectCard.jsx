@@ -1,7 +1,8 @@
 import Link from "next/link";
 import CoverMedia from "@/components/CoverMedia";
 import PlaceholderBadge from "@/components/PlaceholderBadge";
-import { frameRatio, reelClipSrc } from "@/lib/embed";
+import { categoryLabel } from "@/data/projects";
+import { frameRatio, previewSrc } from "@/lib/embed";
 
 export default function ProjectCard({ project, onWatch }) {
   const vertical = project.frame === "vertical";
@@ -18,7 +19,7 @@ export default function ProjectCard({ project, onWatch }) {
         }`}
       >
         <CoverMedia
-          src={reelClipSrc(project.videoUrl)}
+          src={previewSrc(project)}
           poster={project.thumbnail}
           alt={project.thumbnailAlt}
           sizes={
@@ -41,7 +42,7 @@ export default function ProjectCard({ project, onWatch }) {
 
       <div className="pt-5">
         <div className="flex items-baseline justify-between gap-4">
-          <p className="eyebrow text-mute">{project.category}</p>
+          <p className="eyebrow text-mute">{categoryLabel(project)}</p>
           {project.isPlaceholder ? <PlaceholderBadge /> : null}
         </div>
         <h3 className="mt-3 text-2xl leading-tight font-semibold tracking-tight text-ink">

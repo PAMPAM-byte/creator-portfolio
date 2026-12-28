@@ -1,12 +1,14 @@
 import SectionHeader from "@/components/SectionHeader";
 import WorkGallery from "@/components/WorkGallery";
 import { projects } from "@/data/projects";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Work",
   description:
-    "Featured video edits by Favour Akintade: short-form, AI video, promotional, motion graphics, and social content.",
-};
+    "Featured video edits by Favour Akintade: long-form AI stories, short-form, AI video, promotional, motion graphics, and social content.",
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (
@@ -22,7 +24,7 @@ export default function WorkPage() {
           Filter by format, play a piece, or open the case study for the
           brief, my role, and the tools behind it.
         </SectionHeader>
-        <WorkGallery />
+        <WorkGallery items={projects} />
       </div>
     </main>
   );

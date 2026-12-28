@@ -33,8 +33,7 @@ export default function VideoPlayer({
         ) : null}
         <div className="absolute inset-0 flex items-end bg-gradient-to-t from-ink/50 to-transparent p-8">
           <p className="max-w-md text-sm text-snow">
-            Video not added yet. Paste a YouTube, Vimeo, or local .mp4 URL in
-            src/data/projects.js.
+            Video coming soon.
           </p>
         </div>
       </div>

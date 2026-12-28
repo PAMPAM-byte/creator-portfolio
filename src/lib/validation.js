@@ -11,7 +11,7 @@ export function validateContact(data) {
   if (name.length < 2) errors.name = "Enter your name.";
   if (!EMAIL.test(email)) errors.email = "Enter a valid email address.";
   if (!projectType) errors.projectType = "Choose a project type.";
-  if (!budget) errors.budget = "Enter your budget.";
+  if (!budget) errors.budget = "Choose a budget range.";
   if (message.length < 20) {
     errors.message = "Tell me a little more about the project (at least 20 characters).";
   }

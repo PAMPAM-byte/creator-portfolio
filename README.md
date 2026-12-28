@@ -25,7 +25,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Pages
 
-The homepage (`/`) is Hero, About, Selected work, Services, Skills, Process, and Contact. The header, footer, and floating WhatsApp button sit in the root layout.
+The homepage (`/`) is Hero, About, Long-form AI Storytelling, Selected work, Services, Skills, Process, Testimonials (hidden until quotes are added), Work with me as a creator, and Contact. The header, footer, and floating WhatsApp button sit in the root layout.
 
 | Route | Contents |
 | --- | --- |
@@ -33,12 +33,14 @@ The homepage (`/`) is Hero, About, Selected work, Services, Skills, Process, and
 | `/work` | Full project gallery |
 | `/work/[slug]` | Case study for one project |
 
-**View my work** in the hero scrolls to Selected work. The header links jump to the matching section on the homepage.
+**View selected work** in the hero scrolls to the featured series, with Selected work below it. The header links jump to the matching section on the homepage.
 
 ## Selected work
 
 | Project | Route |
 | --- | --- |
+| Vipera Hall | `/work/vipera-hall` |
+| The Girl Who Could Smell Death | `/work/the-girl-who-could-smell-death` |
 | DS Tech — AI Social-Media Advertising Video | `/work/ds-tech-ai-social-media-ad` |
 | The Bridge Transport, RCCG — Road-Safety Awareness Film | `/work/the-bridge-road-safety-awareness` |
 | Tech in 30 Seconds — Sass vs SCSS | `/work/tech-in-30-seconds-sass-vs-scss` |
@@ -48,7 +50,7 @@ The homepage (`/`) is Hero, About, Selected work, Services, Skills, Process, and
 | Nannoy — Cinematic Product Update Teaser | `/work/nannoy-announcement` |
 | Nannoy — Product Explainer Video | `/work/nannoy-product-explainer` |
 
-The gallery filters are All, Short-Form, AI Videos, Public Awareness, Promotional, Motion Graphics, and Social Media. A project shows under each id listed in its `categories` array.
+The gallery filters are All, Long-Form AI, Short-Form, AI Videos, Public Awareness, Promotional, Motion Graphics, and Social Media. A project shows under each id listed in its `categories` array.
 
 The homepage hero shows the portrait from `site.profile`, with the names in `site.clients` listed underneath.
 
@@ -67,6 +69,9 @@ Copy lives in data files and a few components. Paths below are from the project 
 | Service cards | `src/data/services.js` |
 | Tools and craft lists | `src/data/skills.js` |
 | Process steps | `src/data/process.js` |
+| Client quotes | `src/data/testimonials.js` |
+| Creator platforms, follower counts, niches, formats | `src/data/creator.js` |
+| CV | PDF in `public/cv/`, path in `cvUrl` in `src/data/site.js` |
 
 The portrait is `public/images/projects/my portrait.png`, referenced from `site.profile` in `src/data/site.js`.
 
@@ -77,17 +82,18 @@ Add an object to the `projects` array in `src/data/projects.js`. The case-study 
 | Field | Purpose |
 | --- | --- |
 | `slug` | URL segment. Use lowercase words and hyphens. |
-| `title`, `category`, `summary` | Card and case-study copy. `category` is the line under the title. |
-| `categories` | Filter ids: `short-form`, `ai`, `public-awareness`, `promotional`, `motion`, `social`. |
+| `title`, `summary` | Card and case-study copy. |
+| `categories` | Filter ids, also printed as the tags on the card: `long-form` (shown in the featured section), `short-form`, `ai`, `public-awareness`, `promotional`, `motion`, `social`. |
 | `frame` | `square` (1:1), `vertical` (9:16), or `wide`. |
 | `thumbnail`, `thumbnailAlt` | Poster image and its description. |
 | `tools` | Short tool list on the card. An empty array hides that line. |
-| `detail` | Optional paragraph under the summary on the case study. |
+| `caseStudy` | `brief`, `challenge`, `approach`, `result`. Empty ones are hidden. |
+| `previewStart` | Optional. Second at which the card's six-second preview starts (default 1). |
 | `facts` | Label and value rows on the case study. A fact may include `href`. |
 | `videoUrl` | A Cloudinary (or other hosted) `.mp4` link, YouTube, or Vimeo. |
 | `isPlaceholder` | `false` for finished work. |
 
-When `facts` is omitted, the case study uses `overview`, `objective`, `role`, `approach`, `outcome`, and the tools list instead.
+When `facts` is omitted, the case study lists the tools instead.
 
 Put posters in `public/images/projects/`. Host video files on Cloudinary and paste the link into `videoUrl`. Large videos kept in the repository slow down cloning and deploys.
 
@@ -101,7 +107,7 @@ The form posts to `/api/contact`. Copy `.env.example` to `.env.local`. That file
 
 With neither provider set, the form still checks the fields and opens the visitor’s email app, addressed to `email` in `src/data/site.js`.
 
-Set `NEXT_PUBLIC_SITE_URL` to the live domain. The sitemap, `robots.txt`, canonical URL, and Open Graph tags use it.
+The live address defaults to `LIVE_URL` in `src/data/site.js`. Set `NEXT_PUBLIC_SITE_URL` when you move to a custom domain; localhost values are ignored. The sitemap, `robots.txt`, canonical URL, and Open Graph tags use it.
 
 ## Deploy
 

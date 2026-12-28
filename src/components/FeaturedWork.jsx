@@ -1,11 +1,11 @@
 import SectionHeader from "@/components/SectionHeader";
 import WorkGallery from "@/components/WorkGallery";
-import { projects } from "@/data/projects";
+import { otherProjects } from "@/data/projects";
 
 export default function FeaturedWork() {
   return (
     <section
-      id="work"
+      id="selected-work"
       aria-labelledby="work-heading"
       className="scroll-mt-20 px-5 py-16 sm:px-10 md:py-24 lg:px-16"
     >
@@ -13,13 +13,13 @@ export default function FeaturedWork() {
         <SectionHeader
           id="work-heading"
           kicker="Selected work"
-          meta={`${projects.length} projects`}
+          meta={`${otherProjects.length} projects`}
           title="Recent edits and AI films"
         >
           Filter by format, play a piece, or open the case study for the
           brief, my role, and the tools behind it.
         </SectionHeader>
-        <WorkGallery />
+        <WorkGallery items={otherProjects} />
       </div>
     </section>
   );

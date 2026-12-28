@@ -4,15 +4,19 @@
  * How to edit:
  * 1. Replace `thumbnail` with a file in /public/images/projects/
  * 2. Set `videoUrl` to a Cloudinary .mp4, YouTube, or Vimeo link
- * 3. Rewrite overview, objective, role, approach, outcome in your own words
+ * 3. Fill in caseStudy: brief, challenge, approach, result. An empty one is
+ *    hidden, so add `result` once you have real views, delivery time, or feedback
  * 4. Set `isPlaceholder: false` when the entry is real
  * 5. Delete any sample project you do not want to show
  *
  * Do not invent client names, view counts, or campaign results.
  */
 
+// The labels here are also the tags printed on each card, so the filter counts
+// and the cards always agree. To change either, edit a project's `categories`.
 export const filters = [
   { id: "all", label: "All" },
+  { id: "long-form", label: "Long-Form AI" },
   { id: "short-form", label: "Short-Form" },
   { id: "ai", label: "AI Videos" },
   { id: "public-awareness", label: "Public Awareness" },
@@ -23,9 +27,105 @@ export const filters = [
 
 export const projects = [
   {
+    slug: "vipera-hall",
+    title: "Vipera Hall",
+    categories: [
+      "long-form",
+      "ai",
+    ],
+    frame: "vertical",
+    thumbnail: "/images/projects/vipera-hall.jpg",
+    thumbnailAlt: "A student in a black blazer with glowing golden eyes, standing in front of a rain-covered greenhouse window",
+    tools: [
+      "Google Flow (Veo 3.1)",
+      "Kokoro TTS",
+      "ffmpeg",
+    ],
+    summary: "A 25-minute vertical AI drama told in 25 episodes of 60 seconds each, with AI narration, dialogue, an on-screen badge tracker, and a full edit.",
+    caseStudy: {
+      brief: "Produce a complete vertical drama series for a client: 25 episodes, 60 seconds each, with a recurring cast.",
+      challenge: "Keeping the same faces and outfits across 300+ generated clips, keeping AI text artifacts out of the picture, and landing every episode on exactly 60 seconds.",
+      approach: "I built reference pictures for the characters and the castle, then attached them to the prompts in Google Flow so each shot started from the same faces and outfits. Prompts also ruled out logos, lettering, and subtitles. Narration was voiced with Kokoro TTS, then the clips, dialogue, narration, and badge tracker were assembled with ffmpeg.",
+      result: "A finished series of 25 episodes, 25 minutes in total, delivered to the client.",
+    },
+    facts: [
+      {
+        label: "Project Type",
+        value: "AI Drama Series",
+      },
+      {
+        label: "Format",
+        value: "9:16 · Vertical",
+      },
+      {
+        label: "Length",
+        value: "25 minutes · 25 × 60-second episodes",
+      },
+      {
+        label: "Tools",
+        value: "Google Flow (Veo 3.1), Kokoro TTS, ffmpeg",
+      },
+      {
+        label: "Shown Here",
+        value: "45-second trailer",
+      },
+    ],
+    // Paste the Cloudinary link to the trailer here.
+    videoUrl: "",
+    previewStart: 18,
+    isPlaceholder: false,
+  },
+  {
+    slug: "the-girl-who-could-smell-death",
+    title: "The Girl Who Could Smell Death",
+    categories: [
+      "long-form",
+      "ai",
+    ],
+    frame: "wide",
+    thumbnail: "/images/projects/girl-who-could-smell-death.jpg",
+    thumbnailAlt: "A woman with long braids and a leather jacket holding up a silver coin in a torch-lit stone chamber",
+    tools: [
+      "Google Flow (Veo 3.1)",
+      "ffmpeg",
+    ],
+    summary: "A 14-minute AI story video, generated shot by shot and edited into one continuous film.",
+    caseStudy: {
+      brief: "Tell one complete story as a 14-minute AI-generated video.",
+      challenge: "Keeping the characters' faces consistent from scene to scene and keeping AI text artifacts out of the picture.",
+      approach: "I generated the scenes with Veo 3.1 in Google Flow, with the characters' dialogue generated in the same clips, and edited the film with ffmpeg.",
+      result: "A finished 14-minute film.",
+    },
+    facts: [
+      {
+        label: "Project Type",
+        value: "AI Story Video",
+      },
+      {
+        label: "Format",
+        value: "16:9 · Widescreen",
+      },
+      {
+        label: "Length",
+        value: "14 minutes",
+      },
+      {
+        label: "Tools",
+        value: "Google Flow (Veo 3.1), ffmpeg",
+      },
+      {
+        label: "Shown Here",
+        value: "44-second trailer",
+      },
+    ],
+    // Paste the Cloudinary link to the trailer here.
+    videoUrl: "",
+    previewStart: 22,
+    isPlaceholder: false,
+  },
+  {
     slug: "ds-tech-ai-social-media-ad",
     title: "DS Tech — AI Social-Media Advertising Video",
-    category: "AI Video · Digital Marketing · Promotional Ad",
     categories: ["ai", "promotional", "social", "short-form"],
     frame: "vertical",
     thumbnail: "/images/projects/dstech-ai-ad.jpg",
@@ -34,8 +134,16 @@ export const projects = [
     tools: ["Google Flow", "Claude", "CapCut"],
     summary:
       "An AI-generated vertical advertisement for DS Tech and Digital Marketing Agency, promoting its Facebook and Instagram ads-management service to small-business owners who post consistently but struggle to turn that content into sales.",
-    detail:
-      "I generated the presenter and every scene in Google Flow, keeping the spokesperson, wardrobe, and setting consistent from shot to shot so the ad reads as one continuous campaign. I used Claude to help structure the script and plan the edit, then cut the final piece in CapCut. The edit follows a clear direct-response arc — a relatable hook, the problem, a step-by-step breakdown of the service, the offer and bonus, the payoff, and a WhatsApp call to action — supported by animated captions, on-screen checklists, and UI overlays built for sound-off viewing on Reels and TikTok.",
+    caseStudy: {
+      brief:
+        "Promote DS Tech's Facebook and Instagram ads-management service to small-business owners who post consistently but struggle to turn that content into sales.",
+      challenge:
+        "Keep one AI-generated spokesperson, their wardrobe, and the setting consistent from shot to shot, so the ad reads as one continuous campaign and still makes sense with the sound off.",
+      approach:
+        "I generated the presenter and every scene in Google Flow, used Claude to help structure the script and plan the edit, then cut the final piece in CapCut. The edit follows a direct-response arc: a relatable hook, the problem, a step-by-step breakdown of the service, the offer and bonus, the payoff, and a WhatsApp call to action. Animated captions, on-screen checklists, and UI overlays support sound-off viewing on Reels and TikTok.",
+      result:
+        "",
+    },
     facts: [
       { label: "My Role", value: "AI Video Creator and Video Editor" },
       { label: "Created For", value: "DS Tech and Digital Marketing Agency" },
@@ -50,7 +158,6 @@ export const projects = [
   {
     slug: "the-bridge-road-safety-awareness",
     title: "The Bridge Transport, RCCG — Road-Safety Awareness Film",
-    category: "AI Videos · Public Awareness",
     categories: ["ai", "public-awareness"],
     frame: "wide",
     thumbnail: "/images/projects/road-safety-awareness.jpg",
@@ -59,8 +166,16 @@ export const projects = [
     tools: ["Google Flow", "Google AI Studio", "CapCut"],
     summary:
       "I created this AI-generated road-safety awareness film for The Bridge Transport, RCCG. It communicates practical safety measures for drivers and passengers during the ember months through the journey of a Nigerian family.",
-    detail:
-      "I handled the visual development, scene planning, AI generation and final editing. The production required maintaining consistency across the characters, clothing, vehicle and environments while carefully coordinating the visuals with an off-screen narration. The film was produced in a 16:9 format for presentation on a church screen and edited into a clear, engaging public-awareness story.",
+    caseStudy: {
+      brief:
+        "Communicate practical ember-months safety measures to drivers and passengers, in a film made for presentation on a church screen.",
+      challenge:
+        "Maintain consistency across the characters, clothing, vehicle, and environments while coordinating the visuals with an off-screen narration.",
+      approach:
+        "I handled the visual development, scene planning, AI generation, and final editing. The safety points are told through the journey of one Nigerian family, produced in 16:9 and edited into a clear public-awareness story.",
+      result:
+        "",
+    },
     facts: [
       { label: "My Role", value: "AI Filmmaker & Video Editor" },
       { label: "Project Type", value: "AI Road-Safety Awareness Film" },
@@ -75,7 +190,6 @@ export const projects = [
   {
     slug: "tech-in-30-seconds-sass-vs-scss",
     title: "Tech in 30 Seconds — Sass vs SCSS",
-    category: "Short-form Educational / Tech Content",
     categories: ["short-form"],
     frame: "square",
     thumbnail: "/images/projects/tech-tutorial.jpg",
@@ -84,6 +198,16 @@ export const projects = [
     tools: ["CapCut"],
     summary:
       "A short-form tech video explaining Sass and SCSS. Background music, sound effects, captions, and transitions keep the edit engaging, easy to follow, and visually interesting while maintaining a clean educational style.",
+    caseStudy: {
+      brief:
+        "Explain Sass and SCSS in a short-form video.",
+      challenge:
+        "Make a technical topic easy to follow and visually interesting at short-form length.",
+      approach:
+        "I edited in CapCut, using captions to carry the explanation and background music, sound effects, and transitions to keep the pace up while holding a clean educational style.",
+      result:
+        "",
+    },
     facts: [
       { label: "Project Type", value: "Short-form Educational / Tech Content" },
       { label: "Editing Software", value: "CapCut" },
@@ -99,7 +223,6 @@ export const projects = [
   {
     slug: "elora-medical-centre",
     title: "Elora Medical Centre — AI UGC Healthcare Video",
-    category: "AI Video · UGC Content · Healthcare Promotion",
     categories: ["ai", "social", "promotional"],
     frame: "vertical",
     thumbnail: "/images/projects/elora-hospital.jpg",
@@ -108,6 +231,16 @@ export const projects = [
     tools: ["Google Flow", "CapCut"],
     summary:
       "An AI-generated UGC-style concept video featuring a virtual healthcare creator demonstrating an automatic blood-pressure monitor. I developed the concept, created the consistent AI character, structured the scenes, and combined the generated clips into a natural social-media video designed to make health information engaging and easy to understand.",
+    caseStudy: {
+      brief:
+        "An independent concept: demonstrate an automatic blood-pressure monitor in the style of a UGC healthcare video.",
+      challenge:
+        "Keep the AI character consistent across separate clips and make health information feel natural and easy to understand.",
+      approach:
+        "I developed the concept, created the virtual healthcare creator in Google Flow, structured the scenes, and combined the generated clips into one social-media video in CapCut.",
+      result:
+        "",
+    },
     facts: [
       {
         label: "My Role",
@@ -123,7 +256,6 @@ export const projects = [
   {
     slug: "junqo-motion-graphics",
     title: "Junqo — Product Motion Graphics",
-    category: "Motion Graphics · Product Promotion",
     categories: ["motion", "promotional"],
     frame: "wide",
     thumbnail: "/images/projects/junqo-motiongraphics.jpg",
@@ -132,8 +264,16 @@ export const projects = [
     tools: ["CapCut", "Canva"],
     summary:
       "A motion-graphics promotional video created for Junqo, a technology product designed to keep a physical SIM in one place while making calls, SMS, USSD, and cellular data available across supported devices.",
-    detail:
-      "I used motion, typography, sound, and clean visual transitions to introduce Junqo's concept in a simple, engaging way and build anticipation for its upcoming prototype.",
+    caseStudy: {
+      brief:
+        "Introduce Junqo's concept and build anticipation for its upcoming prototype.",
+      challenge:
+        "Explain a technical product — one physical SIM, with calls, SMS, USSD, and data available across supported devices — in a simple way.",
+      approach:
+        "I used motion, typography, sound, and clean visual transitions to introduce the idea, working in CapCut and Canva.",
+      result:
+        "",
+    },
     facts: [
       {
         label: "My Role",
@@ -150,7 +290,6 @@ export const projects = [
   {
     slug: "gala-sausage-roll",
     title: "Gala Sausage Roll — Social Media Brand Content",
-    category: "Social Media · Product Content · Brand Promotion",
     categories: ["social", "promotional", "short-form"],
     frame: "square",
     thumbnail: "/images/projects/gala-content.jpg",
@@ -159,6 +298,16 @@ export const projects = [
     tools: ["CapCut"],
     summary:
       "An independently created short-form video featuring Gala Sausage Roll. I used relatable storytelling, product-focused visuals, and engaging editing to present the product naturally while creating content suited for social-media audiences.",
+    caseStudy: {
+      brief:
+        "An independent concept: create short-form brand content around Gala Sausage Roll for social-media audiences.",
+      challenge:
+        "Present the product naturally, so the video feels like social content first.",
+      approach:
+        "I appeared on camera and edited the piece in CapCut, combining relatable storytelling with product-focused visuals.",
+      result:
+        "",
+    },
     facts: [
       {
         label: "My Role",
@@ -175,18 +324,28 @@ export const projects = [
   {
     slug: "nannoy-announcement",
     title: "Nannoy — Cinematic Product Update Teaser",
-    category: "Promotional Video · Cinematic Editing",
     categories: ["promotional"],
     frame: "wide",
     thumbnail: "/images/projects/cinematic-announcement-nannoy.jpg",
     thumbnailAlt:
       "A dark corridor with the title Nannoy Happened in white type",
-    tools: [],
+    tools: ["CapCut"],
     summary:
       "A cinematic promotional video created to build anticipation for an upcoming Nannoy product update. I combined dramatic pacing, typography, music, sound design, and visual storytelling to create suspense while introducing the announcement without revealing too much.",
+    caseStudy: {
+      brief:
+        "Build anticipation for an upcoming Nannoy product update.",
+      challenge:
+        "Create suspense and introduce the announcement without revealing too much.",
+      approach:
+        "I combined dramatic pacing, typography, music, and sound design into a cinematic teaser.",
+      result:
+        "",
+    },
     facts: [
       { label: "My Role", value: "Video Editor and Content Creator" },
       { label: "Project Type", value: "Product-Update Promotion" },
+      { label: "Tools", value: "CapCut" },
       { label: "Website", value: "nannoy.com", href: "https://nannoy.com" },
     ],
     videoUrl:
@@ -196,7 +355,6 @@ export const projects = [
   {
     slug: "nannoy-product-explainer",
     title: "Nannoy — Product Explainer Video",
-    category: "Product Advertisement · Brand Promotion · Social Media",
     categories: ["promotional", "social"],
     frame: "square",
     thumbnail: "/images/projects/nannoy-ads.jpg",
@@ -205,6 +363,16 @@ export const projects = [
     tools: ["CapCut"],
     summary:
       "A product-explainer video introducing Nannoy and how its AI-powered learning platform helps people learn technology through personalized learning paths, practical projects, and AI-guided support. I presented the product in a clear and engaging way to help viewers understand its purpose and encourage them to explore the platform.",
+    caseStudy: {
+      brief:
+        "Introduce Nannoy and show how its AI-powered platform helps people learn technology.",
+      challenge:
+        "Cover personalized learning paths, practical projects, and AI-guided support while keeping the message clear and engaging.",
+      approach:
+        "I presented the product and edited the video in CapCut, focusing on what the platform is for and why a viewer should explore it.",
+      result:
+        "",
+    },
     facts: [
       {
         label: "My Role",
@@ -225,4 +393,21 @@ export const projects = [
 
 export function getProject(slug) {
   return projects.find((project) => project.slug === slug);
+}
+
+/** Long-form AI series: shown in their own homepage section. */
+export const seriesProjects = projects.filter((project) =>
+  project.categories.includes("long-form"),
+);
+
+export const otherProjects = projects.filter(
+  (project) => !project.categories.includes("long-form"),
+);
+
+/** The tags printed on a card, e.g. "AI Videos · Promotional". */
+export function categoryLabel(project) {
+  return project.categories
+    .map((id) => filters.find((filter) => filter.id === id)?.label)
+    .filter(Boolean)
+    .join(" · ");
 }
