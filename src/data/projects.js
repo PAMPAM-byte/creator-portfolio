@@ -70,8 +70,8 @@ export const projects = [
         value: "45-second trailer",
       },
     ],
-    // Paste the Cloudinary link to the trailer here.
-    videoUrl: "",
+    videoUrl:
+      "https://res.cloudinary.com/df0ftmvsr/video/upload/v1798461868/Trailer_-_Vipera_Hall_lvdvzy.mp4",
     previewStart: 18,
     isPlaceholder: false,
   },
@@ -118,9 +118,39 @@ export const projects = [
         value: "44-second trailer",
       },
     ],
-    // Paste the Cloudinary link to the trailer here.
-    videoUrl: "",
+    videoUrl:
+      "https://res.cloudinary.com/df0ftmvsr/video/upload/v1798462068/Trailer_-_The_Girl_Who_Could_Smell_Death_hr7a8m.mp4",
     previewStart: 22,
+    isPlaceholder: false,
+  },
+  {
+    slug: "the-girl-whose-blood-controls-both-kingdoms",
+    title: "The Girl Whose Blood Controls Both Kingdoms",
+    categories: ["long-form", "ai"],
+    frame: "wide",
+    thumbnail: "/images/projects/girl-whose-blood-controls-both-kingdoms.jpg",
+    thumbnailAlt:
+      "A young woman with long dark hair, one eye glowing red and the other gold, above a glowing red circle",
+    tools: ["Google Flow (Veo 3.1)", "ffmpeg"],
+    summary:
+      "An AI fantasy short film set among ruined halls, candlelit rituals, and a blood-red moon, generated shot by shot and edited into one story.",
+    caseStudy: {
+      brief: "Tell a fantasy story as an AI-generated short film.",
+      challenge:
+        "Keeping the characters' faces consistent from scene to scene and keeping AI text artifacts out of the picture.",
+      approach:
+        "I generated the scenes with Veo 3.1 in Google Flow and edited the film with ffmpeg.",
+      result: "",
+    },
+    facts: [
+      { label: "Project Type", value: "AI Short Film" },
+      { label: "Format", value: "16:9 · Widescreen" },
+      { label: "Tools", value: "Google Flow (Veo 3.1), ffmpeg" },
+      { label: "Shown Here", value: "46-second trailer" },
+    ],
+    videoUrl:
+      "https://res.cloudinary.com/df0ftmvsr/video/upload/v1798462549/Trailer_-_The_Girl_Whose_Blood_Controls_Both_Kingdoms_ch6jeq.mp4",
+    previewStart: 30,
     isPlaceholder: false,
   },
   {

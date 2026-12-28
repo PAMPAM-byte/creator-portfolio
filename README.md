@@ -41,6 +41,7 @@ The homepage (`/`) is Hero, About, Long-form AI Storytelling, Selected work, Ser
 | --- | --- |
 | Vipera Hall | `/work/vipera-hall` |
 | The Girl Who Could Smell Death | `/work/the-girl-who-could-smell-death` |
+| The Girl Whose Blood Controls Both Kingdoms | `/work/the-girl-whose-blood-controls-both-kingdoms` |
 | DS Tech — AI Social-Media Advertising Video | `/work/ds-tech-ai-social-media-ad` |
 | The Bridge Transport, RCCG — Road-Safety Awareness Film | `/work/the-bridge-road-safety-awareness` |
 | Tech in 30 Seconds — Sass vs SCSS | `/work/tech-in-30-seconds-sass-vs-scss` |
