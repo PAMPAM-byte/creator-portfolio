@@ -5,4 +5,10 @@
  * Example:
  * { quote: "What they said.", name: "Person's name", role: "Role, DS Tech" },
  */
-export const testimonials = [];
+export const testimonials = [
+  {
+    quote: "Detailed, thorough, and completed efficiently.",
+    name: "Missie Crisp",
+    role: "Admin Assistant, LDN Research Trust",
+  },
+];

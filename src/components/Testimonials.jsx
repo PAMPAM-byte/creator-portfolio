@@ -3,6 +3,7 @@ import { testimonials } from "@/data/testimonials";
 
 export default function Testimonials() {
   if (testimonials.length === 0) return null;
+  const single = testimonials.length === 1;
 
   return (
     <section
@@ -16,11 +17,19 @@ export default function Testimonials() {
           kicker="Testimonials"
           title="What clients say"
         />
-        <ul className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <ul
+          className={single ? "" : "grid gap-10 md:grid-cols-2 lg:grid-cols-3"}
+        >
           {testimonials.map((item) => (
             <li key={item.name}>
               <figure className="border-t border-line pt-6">
-                <blockquote className="text-xl leading-8 text-ink">
+                <blockquote
+                  className={`text-ink ${
+                    single
+                      ? "max-w-4xl text-3xl leading-tight font-medium tracking-tight md:text-5xl"
+                      : "text-xl leading-8"
+                  }`}
+                >
                   “{item.quote}”
                 </blockquote>
                 <figcaption className="mt-6 text-[15px] text-mute">
