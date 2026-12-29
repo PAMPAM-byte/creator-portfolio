@@ -45,10 +45,8 @@ The homepage (`/`) is Hero, About, Long-form AI Storytelling, Talking-head & on-
 | 3 Free Certificates for Your CV | `/work/3-free-certificates-for-your-cv` |
 | DS Tech — AI Social-Media Advertising Video | `/work/ds-tech-ai-social-media-ad` |
 | The Bridge Transport, RCCG — Road-Safety Awareness Film | `/work/the-bridge-road-safety-awareness` |
-| Tech in 30 Seconds — Sass vs SCSS | `/work/tech-in-30-seconds-sass-vs-scss` |
 | Elora Medical Centre — AI UGC Healthcare Video | `/work/elora-medical-centre` |
 | Junqo — Product Motion Graphics | `/work/junqo-motion-graphics` |
-| Gala Sausage Roll — Social Media Brand Content | `/work/gala-sausage-roll` |
 | Nannoy — Cinematic Product Update Teaser | `/work/nannoy-announcement` |
 | Nannoy — Product Explainer Video | `/work/nannoy-product-explainer` |
 

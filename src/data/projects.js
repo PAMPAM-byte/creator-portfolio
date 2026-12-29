@@ -253,39 +253,6 @@ export const projects = [
     isPlaceholder: false,
   },
   {
-    slug: "tech-in-30-seconds-sass-vs-scss",
-    title: "Tech in 30 Seconds — Sass vs SCSS",
-    categories: ["on-camera", "short-form"],
-    frame: "square",
-    thumbnail: "/images/projects/tech-tutorial.jpg",
-    thumbnailAlt:
-      "A presenter in glasses and a red top explaining CSS, with an on-screen caption",
-    tools: ["CapCut"],
-    summary:
-      "A short-form tech video explaining Sass and SCSS. Background music, sound effects, captions, and transitions keep the edit engaging, easy to follow, and visually interesting while maintaining a clean educational style.",
-    caseStudy: {
-      brief:
-        "Explain Sass and SCSS in a short-form video.",
-      challenge:
-        "Make a technical topic easy to follow and visually interesting at short-form length.",
-      approach:
-        "I edited in CapCut, using captions to carry the explanation and background music, sound effects, and transitions to keep the pace up while holding a clean educational style.",
-      result:
-        "",
-    },
-    facts: [
-      { label: "Project Type", value: "Short-form Educational / Tech Content" },
-      { label: "Editing Software", value: "CapCut" },
-      {
-        label: "Editing Elements",
-        value: "Background music, sound effects, captions, transitions",
-      },
-    ],
-    videoUrl:
-      "https://res.cloudinary.com/df0ftmvsr/video/upload/v1791993299/tech_tutorial_qdrzmv.mp4",
-    isPlaceholder: false,
-  },
-  {
     slug: "elora-medical-centre",
     title: "Elora Medical Centre — AI UGC Healthcare Video",
     categories: ["ai", "social", "promotional"],
@@ -350,40 +317,6 @@ export const projects = [
     ],
     videoUrl:
       "https://res.cloudinary.com/df0ftmvsr/video/upload/v1790354376/junqo-motion_aew266.mp4",
-    isPlaceholder: false,
-  },
-  {
-    slug: "gala-sausage-roll",
-    title: "Gala Sausage Roll — Social Media Brand Content",
-    categories: ["on-camera", "social", "promotional", "short-form"],
-    frame: "square",
-    thumbnail: "/images/projects/gala-content.jpg",
-    thumbnailAlt:
-      "A person holding a red Gala sausage-roll pack toward the camera",
-    tools: ["CapCut"],
-    summary:
-      "An independently created short-form video featuring Gala Sausage Roll. I used relatable storytelling, product-focused visuals, and engaging editing to present the product naturally while creating content suited for social-media audiences.",
-    caseStudy: {
-      brief:
-        "An independent concept: create short-form brand content around Gala Sausage Roll for social-media audiences.",
-      challenge:
-        "Present the product naturally, so the video feels like social content first.",
-      approach:
-        "I appeared on camera and edited the piece in CapCut, combining relatable storytelling with product-focused visuals.",
-      result:
-        "",
-    },
-    facts: [
-      {
-        label: "My Role",
-        value: "Content Creator, Video Editor and On-Camera Talent",
-      },
-      { label: "Project Type", value: "Independent Brand-Content Concept" },
-      { label: "Format", value: "Short-Form Social Media Video" },
-      { label: "Tools", value: "CapCut" },
-    ],
-    videoUrl:
-      "https://res.cloudinary.com/df0ftmvsr/video/upload/v1790290313/Gala_Content_compressed_cwkdlt.mp4",
     isPlaceholder: false,
   },
   {
