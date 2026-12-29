@@ -163,7 +163,7 @@ export const projects = [
     thumbnail: "/images/projects/free-certificates-cv.jpg",
     thumbnailAlt:
       "Favour speaking to camera, with the words Free Certificates curving in pink behind their head",
-    tools: [],
+    tools: ["CapCut", "Claude"],
     summary:
       "A 39-second talking-head video reviewing three ways to earn a free certificate: Elements of AI, HP LIFE, and Coursera financial aid.",
     caseStudy: {
@@ -181,6 +181,7 @@ export const projects = [
       { label: "Created For", value: "My own channel, @pamilhereen" },
       { label: "Format", value: "16:9 · Widescreen" },
       { label: "Length", value: "39 seconds" },
+      { label: "Tools", value: "CapCut, Claude" },
     ],
     videoUrl:
       "https://res.cloudinary.com/df0ftmvsr/video/upload/v1798556270/Certificates_video_pink_style_xlc86l.mp4",
