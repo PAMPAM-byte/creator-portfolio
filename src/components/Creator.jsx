@@ -74,9 +74,14 @@ export default function Creator() {
                 </ul>
               </div>
             ))}
-            <a href={rateCardHref} className="btn-primary">
-              Request rate card
-            </a>
+            <div className="flex flex-wrap gap-3">
+              <a href={rateCardHref} className="btn-primary">
+                Request rate card
+              </a>
+              <a href="#on-camera" className="btn-outline">
+                Watch me on camera
+              </a>
+            </div>
           </div>
         </div>
       </div>

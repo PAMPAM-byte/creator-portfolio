@@ -4,6 +4,7 @@ import Creator from "@/components/Creator";
 import FeaturedWork from "@/components/FeaturedWork";
 import Hero from "@/components/Hero";
 import LongFormSeries from "@/components/LongFormSeries";
+import OnCamera from "@/components/OnCamera";
 import Process from "@/components/Process";
 import Services from "@/components/Services";
 import Skills from "@/components/Skills";
@@ -17,6 +18,7 @@ export default function HomePage() {
       <Hero />
       <About />
       <LongFormSeries />
+      <OnCamera />
       <FeaturedWork />
       <Services />
       <Skills />

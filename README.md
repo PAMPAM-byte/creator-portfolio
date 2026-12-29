@@ -25,7 +25,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Pages
 
-The homepage (`/`) is Hero, About, Long-form AI Storytelling, Selected work, Services, Skills, Process, Testimonials (hidden until quotes are added), Work with me as a creator, and Contact. The header, footer, and floating WhatsApp button sit in the root layout.
+The homepage (`/`) is Hero, About, Long-form AI Storytelling, Talking-head & on-camera videos, Selected work, Services, Skills, Process, Testimonials (hidden until quotes are added), Work with me as a creator, and Contact. The header, footer, and floating WhatsApp button sit in the root layout.
 
 | Route | Contents |
 | --- | --- |
@@ -42,6 +42,7 @@ The homepage (`/`) is Hero, About, Long-form AI Storytelling, Selected work, Ser
 | Vipera Hall | `/work/vipera-hall` |
 | The Girl Who Could Smell Death | `/work/the-girl-who-could-smell-death` |
 | The Girl Whose Blood Controls Both Kingdoms | `/work/the-girl-whose-blood-controls-both-kingdoms` |
+| 3 Free Certificates for Your CV | `/work/3-free-certificates-for-your-cv` |
 | DS Tech — AI Social-Media Advertising Video | `/work/ds-tech-ai-social-media-ad` |
 | The Bridge Transport, RCCG — Road-Safety Awareness Film | `/work/the-bridge-road-safety-awareness` |
 | Tech in 30 Seconds — Sass vs SCSS | `/work/tech-in-30-seconds-sass-vs-scss` |
@@ -51,7 +52,7 @@ The homepage (`/`) is Hero, About, Long-form AI Storytelling, Selected work, Ser
 | Nannoy — Cinematic Product Update Teaser | `/work/nannoy-announcement` |
 | Nannoy — Product Explainer Video | `/work/nannoy-product-explainer` |
 
-The gallery filters are All, Long-Form AI, Short-Form, AI Videos, Public Awareness, Promotional, Motion Graphics, and Social Media. A project shows under each id listed in its `categories` array.
+The gallery filters are All, Long-Form AI, On Camera, Short-Form, AI Videos, Public Awareness, Promotional, Motion Graphics, and Social Media. A project shows under each id listed in its `categories` array.
 
 The homepage hero shows the portrait from `site.profile`, with the names in `site.clients` listed underneath.
 
@@ -84,7 +85,7 @@ Add an object to the `projects` array in `src/data/projects.js`. The case-study 
 | --- | --- |
 | `slug` | URL segment. Use lowercase words and hyphens. |
 | `title`, `summary` | Card and case-study copy. |
-| `categories` | Filter ids, also printed as the tags on the card: `long-form` (shown in the featured section), `short-form`, `ai`, `public-awareness`, `promotional`, `motion`, `social`. |
+| `categories` | Filter ids, also printed as the tags on the card: `long-form` and `on-camera` (each has its own homepage section), `short-form`, `ai`, `public-awareness`, `promotional`, `motion`, `social`. |
 | `frame` | `square` (1:1), `vertical` (9:16), or `wide`. |
 | `thumbnail`, `thumbnailAlt` | Poster image and its description. |
 | `tools` | Short tool list on the card. An empty array hides that line. |

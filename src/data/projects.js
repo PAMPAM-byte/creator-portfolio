@@ -17,6 +17,7 @@
 export const filters = [
   { id: "all", label: "All" },
   { id: "long-form", label: "Long-Form AI" },
+  { id: "on-camera", label: "On Camera" },
   { id: "short-form", label: "Short-Form" },
   { id: "ai", label: "AI Videos" },
   { id: "public-awareness", label: "Public Awareness" },
@@ -155,6 +156,38 @@ export const projects = [
     isPlaceholder: false,
   },
   {
+    slug: "3-free-certificates-for-your-cv",
+    title: "3 Free Certificates for Your CV",
+    categories: ["on-camera", "short-form", "social"],
+    frame: "wide",
+    thumbnail: "/images/projects/free-certificates-cv.jpg",
+    thumbnailAlt:
+      "Favour speaking to camera, with the words Free Certificates curving in pink behind their head",
+    tools: [],
+    summary:
+      "A 39-second talking-head video reviewing three ways to earn a free certificate: Elements of AI, HP LIFE, and Coursera financial aid.",
+    caseStudy: {
+      brief:
+        "Show viewers with an empty CV where to find free certificates that look good on LinkedIn.",
+      challenge:
+        "Cover three separate programmes, and how to get each one, in under 40 seconds without losing the viewer.",
+      approach:
+        "I presented to camera and opened on the viewer's problem: an empty CV. Each pick gets a number, then a look at the real website while I explain it. Large pink titles sit behind me, captions highlight the key words for sound-off viewing, and the video closes by asking viewers to save it and follow.",
+      result: "",
+    },
+    facts: [
+      { label: "My Role", value: "Content Creator, Presenter and Video Editor" },
+      { label: "Project Type", value: "Talking-Head Review" },
+      { label: "Created For", value: "My own channel, @pamilhereen" },
+      { label: "Format", value: "16:9 · Widescreen" },
+      { label: "Length", value: "39 seconds" },
+    ],
+    videoUrl:
+      "https://res.cloudinary.com/df0ftmvsr/video/upload/v1798556270/Certificates_video_pink_style_xlc86l.mp4",
+    previewStart: 0,
+    isPlaceholder: false,
+  },
+  {
     slug: "ds-tech-ai-social-media-ad",
     title: "DS Tech — AI Social-Media Advertising Video",
     categories: ["ai", "promotional", "social", "short-form"],
@@ -221,7 +254,7 @@ export const projects = [
   {
     slug: "tech-in-30-seconds-sass-vs-scss",
     title: "Tech in 30 Seconds — Sass vs SCSS",
-    categories: ["short-form"],
+    categories: ["on-camera", "short-form"],
     frame: "square",
     thumbnail: "/images/projects/tech-tutorial.jpg",
     thumbnailAlt:
@@ -321,7 +354,7 @@ export const projects = [
   {
     slug: "gala-sausage-roll",
     title: "Gala Sausage Roll — Social Media Brand Content",
-    categories: ["social", "promotional", "short-form"],
+    categories: ["on-camera", "social", "promotional", "short-form"],
     frame: "square",
     thumbnail: "/images/projects/gala-content.jpg",
     thumbnailAlt:
@@ -386,7 +419,7 @@ export const projects = [
   {
     slug: "nannoy-product-explainer",
     title: "Nannoy — Product Explainer Video",
-    categories: ["promotional", "social"],
+    categories: ["on-camera", "promotional", "social"],
     frame: "square",
     thumbnail: "/images/projects/nannoy-ads.jpg",
     thumbnailAlt:
@@ -431,8 +464,15 @@ export const seriesProjects = projects.filter((project) =>
   project.categories.includes("long-form"),
 );
 
+/** Talking-head and on-camera videos: also their own homepage section. */
+export const onCameraProjects = projects.filter((project) =>
+  project.categories.includes("on-camera"),
+);
+
+/** Everything else, shown under Selected work. */
 export const otherProjects = projects.filter(
-  (project) => !project.categories.includes("long-form"),
+  (project) =>
+    !seriesProjects.includes(project) && !onCameraProjects.includes(project),
 );
 
 /** The tags printed on a card, e.g. "AI Videos · Promotional". */

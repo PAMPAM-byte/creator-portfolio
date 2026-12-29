@@ -13,7 +13,7 @@ function filterBy(items, id) {
   return items.filter((project) => project.categories.includes(id));
 }
 
-export default function WorkGallery({ items }) {
+export default function WorkGallery({ items, showFilters = true }) {
   const [active, setActive] = useState("all");
   const [watching, setWatching] = useState(null);
   const reduce = useReducedMotion();
@@ -22,43 +22,47 @@ export default function WorkGallery({ items }) {
 
   return (
     <div>
-      <div
-        role="group"
-        aria-label="Filter projects by type"
-        className="mb-12 flex flex-wrap gap-2"
-      >
-        {filters.map((filter) => {
-          const selected = filter.id === active;
-          const count = filterBy(items, filter.id).length;
-          if (count === 0) return null;
-          return (
-            <button
-              key={filter.id}
-              type="button"
-              aria-pressed={selected}
-              className={`eyebrow flex items-center gap-2 border px-3.5 py-2.5 transition-colors duration-300 ${
-                selected
-                  ? "border-ink bg-ink text-snow"
-                  : "border-line text-ink hover:border-ink"
-              }`}
-              onClick={() => setActive(filter.id)}
-            >
-              {filter.label}
-              <span className={selected ? "text-snow/60" : "text-mute"}>
-                {count}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      {showFilters ? (
+        <>
+          <div
+            role="group"
+            aria-label="Filter projects by type"
+            className="mb-12 flex flex-wrap gap-2"
+          >
+            {filters.map((filter) => {
+              const selected = filter.id === active;
+              const count = filterBy(items, filter.id).length;
+              if (count === 0) return null;
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  aria-pressed={selected}
+                  className={`eyebrow flex items-center gap-2 border px-3.5 py-2.5 transition-colors duration-300 ${
+                    selected
+                      ? "border-ink bg-ink text-snow"
+                      : "border-line text-ink hover:border-ink"
+                  }`}
+                  onClick={() => setActive(filter.id)}
+                >
+                  {filter.label}
+                  <span className={selected ? "text-snow/60" : "text-mute"}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-      <p className="sr-only" aria-live="polite">
-        Showing {visible.length} {visible.length === 1 ? "project" : "projects"}
-        {active === "all"
-          ? ""
-          : ` in ${filters.find((item) => item.id === active)?.label}`}
-        .
-      </p>
+          <p className="sr-only" aria-live="polite">
+            Showing {visible.length} {visible.length === 1 ? "project" : "projects"}
+            {active === "all"
+              ? ""
+              : ` in ${filters.find((item) => item.id === active)?.label}`}
+            .
+          </p>
+        </>
+      ) : null}
 
       <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-12 md:gap-y-20">
         <AnimatePresence mode="popLayout">

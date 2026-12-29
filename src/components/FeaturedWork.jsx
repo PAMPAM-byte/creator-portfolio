@@ -14,7 +14,7 @@ export default function FeaturedWork() {
           id="work-heading"
           kicker="Selected work"
           meta={`${otherProjects.length} projects`}
-          title="Recent edits and AI films"
+          title="AI films, ads and motion graphics"
         >
           Filter by format, play a piece, or open the case study for the
           brief, my role, and the tools behind it.

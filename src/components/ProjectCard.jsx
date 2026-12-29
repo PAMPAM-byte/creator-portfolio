@@ -15,7 +15,7 @@ export default function ProjectCard({ project, onWatch }) {
         onClick={() => onWatch(project)}
         aria-label={`Play ${project.title}`}
         className={`relative block w-full overflow-hidden bg-panel ${
-          square ? "aspect-square" : vertical ? "aspect-[4/5]" : "aspect-[16/10]"
+          square ? "aspect-square" : vertical ? "aspect-[4/5]" : "aspect-video"
         }`}
       >
         <CoverMedia
