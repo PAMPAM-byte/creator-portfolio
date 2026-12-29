@@ -189,6 +189,38 @@ export const projects = [
     isPlaceholder: false,
   },
   {
+    slug: "4-ways-to-learn-coding",
+    title: "4 Ways to Learn Coding Without a ₦200k Bootcamp",
+    categories: ["on-camera", "short-form", "social"],
+    frame: "wide",
+    thumbnail: "/images/projects/learn-coding.jpg",
+    thumbnailAlt:
+      "Favour speaking to camera beside a gold caption that reads 200,000 naira",
+    tools: [],
+    summary:
+      "A 47-second talking-head video for beginners, reviewing four places to start learning to code: Nannoy, CS50, freeCodeCamp, and roadmap.sh.",
+    caseStudy: {
+      brief:
+        "Help people who want to learn coding but can't afford a 200,000 naira bootcamp.",
+      challenge:
+        "Introduce four platforms, and what each one is good for, in under 50 seconds.",
+      approach:
+        "I presented to camera and opened with the price that puts beginners off. Each pick is numbered, then shown on screen while I explain what it offers. Gold serif captions pull out the key words for sound-off viewing, and the video closes by asking viewers to save it and start today. Nannoy, the first pick, is a brand I work with.",
+      result: "",
+    },
+    facts: [
+      { label: "My Role", value: "Content Creator, Presenter and Video Editor" },
+      { label: "Project Type", value: "Talking-Head Review" },
+      { label: "Created For", value: "My own channel, @pamilhereen" },
+      { label: "Format", value: "16:9 · Widescreen" },
+      { label: "Length", value: "47 seconds" },
+    ],
+    videoUrl:
+      "https://res.cloudinary.com/df0ftmvsr/video/upload/v1798561807/Learn_coding_video_edited_v2_v8w99j.mp4",
+    previewStart: 0,
+    isPlaceholder: false,
+  },
+  {
     slug: "ds-tech-ai-social-media-ad",
     title: "DS Tech — AI Social-Media Advertising Video",
     categories: ["ai", "promotional", "social", "short-form"],

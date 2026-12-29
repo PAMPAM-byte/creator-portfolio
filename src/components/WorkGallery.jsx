@@ -64,7 +64,11 @@ export default function WorkGallery({ items, showFilters = true }) {
         </>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-12 md:gap-y-20">
+      <div
+        className={`grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-12 md:gap-y-20 ${
+          showFilters ? "" : "md:grid-flow-row-dense"
+        }`}
+      >
         <AnimatePresence mode="popLayout">
           {visible.map((project, index) => (
             <motion.div
