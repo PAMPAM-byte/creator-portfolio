@@ -196,7 +196,7 @@ export const projects = [
     thumbnail: "/images/projects/learn-coding.jpg",
     thumbnailAlt:
       "Favour speaking to camera beside a gold caption that reads 200,000 naira",
-    tools: [],
+    tools: ["CapCut", "Claude"],
     summary:
       "A 47-second talking-head video for beginners, reviewing four places to start learning to code: Nannoy, CS50, freeCodeCamp, and roadmap.sh.",
     caseStudy: {
@@ -214,9 +214,43 @@ export const projects = [
       { label: "Created For", value: "My own channel, @pamilhereen" },
       { label: "Format", value: "16:9 · Widescreen" },
       { label: "Length", value: "47 seconds" },
+      { label: "Tools", value: "CapCut, Claude" },
     ],
     videoUrl:
       "https://res.cloudinary.com/df0ftmvsr/video/upload/v1798561807/Learn_coding_video_edited_v2_v8w99j.mp4",
+    previewStart: 0,
+    isPlaceholder: false,
+  },
+  {
+    slug: "fully-funded-scholarships",
+    title: "200+ Fully Funded Scholarships for Nigerian Students",
+    categories: ["on-camera", "short-form", "social"],
+    frame: "wide",
+    thumbnail: "/images/projects/scholarships.jpg",
+    thumbnailAlt:
+      "Favour speaking to camera beside a gold caption about fully funded scholarships",
+    tools: ["CapCut", "Claude"],
+    summary:
+      "A 44-second talking-head video for Nigerians planning to study abroad in 2027, covering Campus Hub's directory of over 200 fully funded scholarships and the websites worth bookmarking.",
+    caseStudy: {
+      brief:
+        "Point Nigerian students who want to study abroad in 2027 to fully funded scholarships.",
+      challenge:
+        "Explain what fully funded means, where to look, and how to avoid scams, in under 45 seconds.",
+      approach:
+        "I presented to camera and showed the scholarship directory on screen while explaining who it is for. A designed list of 10 websites then highlights each name as I mention it. Gold serif captions carry the key words for sound-off viewing. The video ends with a safety reminder that real scholarships never ask you to pay, then asks viewers to save it and share it.",
+      result: "",
+    },
+    facts: [
+      { label: "My Role", value: "Content Creator, Presenter and Video Editor" },
+      { label: "Project Type", value: "Talking-Head Explainer" },
+      { label: "Created For", value: "My own channel, @pamilhereen" },
+      { label: "Format", value: "16:9 · Widescreen" },
+      { label: "Length", value: "44 seconds" },
+      { label: "Tools", value: "CapCut, Claude" },
+    ],
+    videoUrl:
+      "https://res.cloudinary.com/df0ftmvsr/video/upload/v1798562008/Scholarship_video_edited_fbebiu.mp4",
     previewStart: 0,
     isPlaceholder: false,
   },

@@ -44,6 +44,7 @@ The homepage (`/`) is Hero, About, Long-form AI Storytelling, Talking-head & on-
 | The Girl Whose Blood Controls Both Kingdoms | `/work/the-girl-whose-blood-controls-both-kingdoms` |
 | 3 Free Certificates for Your CV | `/work/3-free-certificates-for-your-cv` |
 | 4 Ways to Learn Coding Without a ₦200k Bootcamp | `/work/4-ways-to-learn-coding` |
+| 200+ Fully Funded Scholarships for Nigerian Students | `/work/fully-funded-scholarships` |
 | DS Tech — AI Social-Media Advertising Video | `/work/ds-tech-ai-social-media-ad` |
 | The Bridge Transport, RCCG — Road-Safety Awareness Film | `/work/the-bridge-road-safety-awareness` |
 | Elora Medical Centre — AI UGC Healthcare Video | `/work/elora-medical-centre` |
